@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LCC Membership Registration</title>
+<style>
+    body { font-family: Arial, sans-serif; background: #f8f8f8; margin: 0; padding: 20px; }
+    .container { max-width: 600px; margin: auto; background: #fff; padding: 20px; border-radius: 8px; box-shadow: 0 0 10px rgba(0,0,0,0.1); }
+    h2 { text-align: center; color: #006400; }
+    label { display: block; margin-top: 10px; font-weight: bold; }
+    input, select, textarea { width: 100%; padding: 8px; margin-top: 5px; border: 1px solid #ccc; border-radius: 4px; }
+    button { margin-top: 15px; padding: 10px; width: 100%; border: none; border-radius: 4px; font-size: 16px; }
+    #payBtn { background: #006400; color: #fff; }
+    #submitBtn { background: #ccc; color: #fff; }
+    #submitBtn.enabled { background: #28a745; }
+</style>
+</head>
+<body>
+<div class="container">
+    <h2>LCC Membership Registration Form</h2>
+    <form id="membershipForm">
+        <label>Full Name:</label>
+        <input type="text" name="fullName" required>
+
+        <label>Date of Birth:</label>
+        <input type="date" name="dob" required>
+
+        <label>Email:</label>
+        <input type="email" name="email" required>
+
+        <label>Phone Number:</label>
+        <input type="tel" name="phone" required>
+
+        <label>Address:</label>
+        <textarea name="address" required></textarea>
+
+        <label>Membership Type:</label>
+        <select name="membershipType" required>
+            <option value="adult">Adult</option>
+            <option value="junior">Junior</option>
+        </select>
+
+        <label>Emergency Contact Name:</label>
+        <input type="text" name="emergencyName" required>
+
+        <label>Emergency Contact Number:</label>
+        <input type="tel" name="emergencyPhone" required>
+
+        <label>Medical Conditions:</label>
+        <textarea name="medical"></textarea>
+
+        <label>Consent for Photography:</label>
+        <select name="photoConsent" required>
+            <option value="yes">Yes</option>
+            <option value="no">No</option>
+        </select>
+
+        <label>GDPR Agreement:</label>
+        <input type="checkbox" name="gdpr" required> I agree to GDPR terms
+
+        <button id="payBtn" type="button">Pay Membership Fee</button>
+        <button id="submitBtn" type="submit" disabled>Submit</button>
+    </form>
+</div>
+
+<script>
+document.getElementById('payBtn').addEventListener('click', () => {
+    // Replace with your actual Revolut payment link
+    window.open('https://revolut.me/YOUR-REVOLUT-LINK', '_blank');
+
+    // Simulate payment success after redirect
+    setTimeout(() => {
+        alert('Payment confirmed! You can now submit the form.');
+        const submitBtn = document.getElementById('submitBtn');
+        submitBtn.disabled = false;
+        submitBtn.classList.add('enabled');
+    }, 5000); // Simulate after 5 seconds
+});
+
+document.getElementById('membershipForm').addEventListener('submit', (e) => {
+    e.preventDefault();
+    alert('Form submitted successfully!');
+});
+</script>
+</body>
+</html>
